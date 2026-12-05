@@ -5,10 +5,10 @@
  * @package WordPress_Plugins
  * @subpackage BetterPluginCompatibilityControl
  */
- 
+
 /*
 Plugin Name: Better Plugin Compatibility Control
-Version: 7.1.0
+Version: 7.2.0
 Plugin URI: https://wordpress.org/plugins/better-plugin-compatibility-control/
 Description: Adds version compatibility info to the plugins page to inform the admin at a glance if a plugin is compatible with the current WP version.
 Author: Oliver Schl&ouml;be
@@ -17,7 +17,7 @@ Text Domain: better-plugin-compatibility-control
 Domain Path: /languages
 
 
-Copyright 2008-2026 Oliver Schlöbe (email : scripts@schloebe.de)
+Copyright 2008-2026 Oliver Schlöbe (email : wordpress@schloebe.de)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Define the plugin version
  */
-define("BPCC_VERSION", "7.1.0");
+define("BPCC_VERSION", "7.2.0");
 
 /**
  * Define the plugin path slug
@@ -66,7 +66,7 @@ define("BPCC_PLUGINFULLDIR", WP_PLUGIN_DIR . BPCC_PLUGINPATH );
 * @package WordPress_Plugins
 * @subpackage BetterPluginCompatibilityControl
 * @since 1.0
-* @author scripts@schloebe.de
+* @author wordpress@schloebe.de
 */
 class BetterPluginCompatibilityControl {
 	private static ?BetterPluginCompatibilityControl $instance = null;
@@ -95,7 +95,7 @@ class BetterPluginCompatibilityControl {
 	* initializing required stuff for the plugin
 	*
 	* @since 1.0
-	* @author scripts@schloebe.de
+	* @author wordpress@schloebe.de
 	*/
 	public function __construct() {
 		$this->localeInfo = localeconv();
@@ -110,14 +110,11 @@ class BetterPluginCompatibilityControl {
 	*
 	* @since 1.0
 	* @uses $pagenow
-	* @author scripts@schloebe.de
+	* @author wordpress@schloebe.de
 	*/
 	public function bpcc_init() {
 		global $pagenow;
-		if ( !function_exists("add_action") ) return;
-		
-		
-		if((defined('WP_ALLOW_MULTISITE') && constant('WP_ALLOW_MULTISITE') || defined('MULTISITE') && constant('MULTISITE')) && function_exists('is_network_admin') && is_network_admin()) {
+		if((defined('WP_ALLOW_MULTISITE') && constant('WP_ALLOW_MULTISITE') || defined('MULTISITE') && constant('MULTISITE')) && is_network_admin()) {
 			add_filter('network_admin_plugin_action_links', array(&$this, 'bpcc_pluginversioninfo'), 10, 2);
 			if( current_user_can( 'manage_network_plugins' ) ) {
 				add_filter('plugin_action_links', array(&$this, 'bpcc_pluginversioninfo'), 10, 2);
@@ -138,7 +135,7 @@ class BetterPluginCompatibilityControl {
 	 * Writes the css stuff into page header needed for the plugin to look good
 	 *
 	 * @since 1.0
-	 * @author scripts@schloebe.de
+	 * @author wordpress@schloebe.de
 	 */
 	public function bpcc_css_admin_header() {
 		echo '
@@ -180,7 +177,7 @@ class BetterPluginCompatibilityControl {
 	* Add plugin version dependency info
 	*
 	* @since 1.0
-	* @author scripts@schloebe.de
+	* @author wordpress@schloebe.de
 	*/
 	public function bpcc_pluginversioninfo( array $links, string $file ) {
 		$_wpversion = str_replace($this->localeInfo["decimal_point"], ".", floatval($GLOBALS['wp_version'])) . '';
@@ -264,7 +261,7 @@ class BetterPluginCompatibilityControl {
 	* Initialize and load the plugin textdomain
 	*
 	* @since 1.0
-	* @author scripts@schloebe.de
+	* @author wordpress@schloebe.de
 	*/
 	public function bpcc_load_textdomain() {
 		load_plugin_textdomain('better-plugin-compatibility-control', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/');

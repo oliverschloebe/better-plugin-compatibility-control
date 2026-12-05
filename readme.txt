@@ -2,8 +2,8 @@
 Contributors: Alphawolf
 Donate link: https://www.schloebe.de/donate/
 Tags: admin, management, version, control, compatibility
-Requires at least: 2.9
-Tested up to: 7.1
+Requires at least: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: trunk
 License: GPLv2 or later
@@ -29,7 +29,7 @@ Adds version compatibility info to the plugins page to inform the admin at a gla
 * Simplified Chinese (zh_CN) (Thanks for contributing simplified chinese language goes to 斌果)
 * Italian (it_IT) (Thanks for contributing italian language goes to venerdi)
 
-[Developer on Twitter](https://twitter.com/wpseek "Developer on Twitter")
+[Developer on X](https://x.com/wpseek "Developer on X") [Developer on Bluesky](https://bsky.app/profile/cyberblitzbirne.bsky.social "Developer on Bluesky")
 
 **Looking for more WordPress plugins? Visit [www.schloebe.de/portfolio/](https://www.schloebe.de/portfolio/)**
 
@@ -55,6 +55,10 @@ Please visit [the official website](https://www.schloebe.de/wordpress/better-plu
 4. Installation finished.
 
 == Changelog ==
+
+= 7.2.0 =
+* Minimum required WordPress version is now 6.7
+* WordPress 7.2 compatibility
 
 = 7.1.0 =
 * WordPress 7.1 compatibility
